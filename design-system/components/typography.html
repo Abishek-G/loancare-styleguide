@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography | Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================================
+       Site Header
+       =========================================== */
+    .site-header {
+      background-color: #00263A;
+      padding: 12px 24px;
+    }
+    .site-header__logo {
+      display: inline-block;
+    }
+    .site-header__logo img {
+      display: block;
+      height: 32px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    /* ===========================================
+       Typography Documentation Styles
+       =========================================== */
+
+    :root {
+      --font-open-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --text-dark: #121212;
+    }
+
+    body {
+      font-family: var(--font-open-sans);
+    }
+
+    .typography-section {
+      padding: var(--spacing-8) 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .typography-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: var(--spacing-6);
+    }
+
+    .section-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .section-description {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      max-width: 700px;
+      line-height: var(--line-height-relaxed);
+    }
+
+    .subsection-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-4);
+      margin-top: var(--spacing-6);
+    }
+
+    /* Key Points List */
+    .key-points {
+      list-style: none;
+      padding: 0;
+      margin: var(--spacing-4) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .key-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-normal);
+    }
+
+    .key-points li::before {
+      content: "✓";
+      color: var(--color-success-900);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    /* Font Family Display */
+    .font-display {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .font-weight-card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-6);
+      text-align: center;
+    }
+
+    .font-weight-card__preview {
+      font-size: 64px;
+      color: var(--text-dark);
+      margin-bottom: var(--spacing-3);
+      font-family: var(--font-open-sans);
+    }
+
+    .font-weight-card__name {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .font-weight-card__sample {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-open-sans);
+    }
+
+    /* Character Set */
+    .character-set {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .character-set__row {
+      margin-bottom: var(--spacing-4);
+    }
+
+    .character-set__row:last-child {
+      margin-bottom: 0;
+    }
+
+    .character-set__label {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      margin-bottom: var(--spacing-2);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .character-set__chars {
+      font-size: var(--font-size-xl);
+      font-family: var(--font-open-sans);
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: 0.1em;
+    }
+
+    /* Type Scale */
+    .type-scale {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+    }
+
+    .type-sample {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-4);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: var(--spacing-4);
+      align-items: center;
+    }
+
+    .type-sample__meta {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      font-family: var(--font-family-mono);
+      line-height: 1.6;
+    }
+
+    .type-sample__preview {
+      font-family: var(--font-open-sans);
+      color: var(--text-dark);
+    }
+
+    /* Heading Grid */
+    .heading-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .heading-column {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .heading-column__header {
+      padding: var(--spacing-4);
+      background: var(--surface-primary);
+      border-bottom: 1px solid var(--border-default);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-brand-primary);
+    }
+
+    .heading-column__body {
+      padding: var(--spacing-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-4);
+    }
+
+    .heading-sample {
+      border-bottom: 1px solid var(--border-default);
+      padding-bottom: var(--spacing-4);
+    }
+
+    .heading-sample:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .heading-sample__label {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      font-family: var(--font-family-mono);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .heading-sample__text {
+      font-family: var(--font-open-sans);
+      color: var(--text-dark);
+    }
+
+    /* Usage Table */
+    .usage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--spacing-4);
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .usage-table th,
+    .usage-table td {
+      padding: var(--spacing-3) var(--spacing-4);
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .usage-table th {
+      background: var(--surface-subtle);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .usage-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .usage-table__style {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-sm);
+      color: var(--text-brand-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .usage-table__value {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Guidelines */
+    .guidelines {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .guideline-card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .guideline-card__header {
+      padding: var(--spacing-4);
+      border-bottom: 1px solid var(--border-default);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .guideline-card__header--do {
+      background: var(--status-success-surface);
+      color: var(--status-success-text);
+    }
+
+    .guideline-card__header--dont {
+      background: var(--status-error-surface);
+      color: var(--status-error-text);
+    }
+
+    .guideline-card__header--note {
+      background: var(--surface-primary);
+      color: var(--text-brand-primary);
+    }
+
+    .guideline-card__list {
+      list-style: none;
+      padding: var(--spacing-4);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+
+    .guideline-card__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-normal);
+    }
+
+    .guideline-card__list--do li::before {
+      content: "✓";
+      color: var(--color-success-900);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    .guideline-card__list--dont li::before {
+      content: "✕";
+      color: var(--color-error-900);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    .guideline-card__list--note li::before {
+      content: "•";
+      color: var(--text-brand-primary);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    /* Info Note */
+    .info-note {
+      background: var(--surface-primary);
+      border-left: 4px solid var(--color-primary-500);
+      padding: var(--spacing-4);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      margin-top: var(--spacing-6);
+    }
+
+    .info-note__title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-brand-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .info-note__text {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* Weight Tabs */
+    .weight-tabs {
+      display: flex;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .weight-tab {
+      padding: var(--spacing-2) var(--spacing-4);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .weight-tab.active {
+      background: var(--surface-primary);
+      border-color: var(--color-primary-500);
+      color: var(--text-brand-primary);
+    }
+
+    /* Body Text Scale */
+    .body-scale {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .body-group {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .body-group__header {
+      padding: var(--spacing-4);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-default);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+    }
+
+    .body-group__content {
+      padding: var(--spacing-4);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-4);
+    }
+
+    .body-sample {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .body-sample__label {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      font-family: var(--font-family-mono);
+    }
+
+    .body-sample__text {
+      font-family: var(--font-open-sans);
+      color: var(--text-dark);
+    }
+
+    @media (max-width: 768px) {
+      .font-display {
+        grid-template-columns: 1fr;
+      }
+
+      .heading-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .type-sample {
+        grid-template-columns: 1fr;
+      }
+
+      .body-group__content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header -->
+  <nav class="site-header">
+    <a href="../index.html" class="site-header__logo">
+      <img src="../img/logo.svg" alt="LoanCare Design System">
+    </a>
+  </nav>
+
+  <div class="container">
+    <header class="section--sm">
+      <h1>Typography Documentation</h1>
+      <p>Open Sans Type System</p>
+    </header>
+
+    <main>
+      <!-- 1. Overview Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">1. Overview</h2>
+          <p class="section-description">
+            This document defines the typography system used across the product to ensure visual consistency, readability, and accessibility. The type system is built using <strong>Open Sans</strong>, chosen for its clarity, neutrality, and strong performance across digital interfaces.
+          </p>
+        </div>
+
+        <ul class="key-points">
+          <li>Clear information hierarchy</li>
+          <li>Scalable headings and body text</li>
+          <li>Consistent use of weight, size, and line height</li>
+          <li>Controlled use of uppercase styles for emphasis and metadata</li>
+        </ul>
+      </section>
+
+      <!-- 2. Font Family Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">2. Font Family</h2>
+          <p class="section-description">
+            <strong>Primary Font:</strong> Open Sans
+          </p>
+        </div>
+
+        <h3 class="subsection-title">Available Weights</h3>
+        <div class="font-display">
+          <div class="font-weight-card">
+            <div class="font-weight-card__preview" style="font-weight: 400;">Aa</div>
+            <div class="font-weight-card__name">Regular (400)</div>
+            <div class="font-weight-card__sample" style="font-weight: 400;">Lorem Ipsum Os egoköt nyryr. Dilig rede.</div>
+          </div>
+          <div class="font-weight-card">
+            <div class="font-weight-card__preview" style="font-weight: 600;">Aa</div>
+            <div class="font-weight-card__name">Semi Bold (600)</div>
+            <div class="font-weight-card__sample" style="font-weight: 600;">Lorem Ipsum Os egoköt nyryr. Dilig rede.</div>
+          </div>
+          <div class="font-weight-card">
+            <div class="font-weight-card__preview" style="font-weight: 700;">Aa</div>
+            <div class="font-weight-card__name">Bold (700)</div>
+            <div class="font-weight-card__sample" style="font-weight: 700;">Lorem Ipsum Os egoköt nyryr. Dilig rede.</div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Character Support</h3>
+        <div class="character-set">
+          <div class="character-set__row">
+            <p class="character-set__label">Numerals</p>
+            <p class="character-set__chars">0 1 2 3 4 5 6 7 8 9</p>
+          </div>
+          <div class="character-set__row">
+            <p class="character-set__label">Uppercase</p>
+            <p class="character-set__chars">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+          </div>
+          <div class="character-set__row">
+            <p class="character-set__label">Lowercase</p>
+            <p class="character-set__chars" style="text-transform: lowercase;">a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Heading Styles Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">3. Heading Styles</h2>
+          <p class="section-description">
+            Headings establish visual hierarchy and should be used in sentence case unless explicitly mentioned. Uppercase headings are reserved for strong emphasis such as section dividers or high-level labels.
+          </p>
+        </div>
+
+        <!-- Bold Headings -->
+        <h3 class="subsection-title">Bold (700)</h3>
+        <div class="heading-grid">
+          <div class="heading-column">
+            <div class="heading-column__header">Sentence Case</div>
+            <div class="heading-column__body">
+              <div class="heading-sample">
+                <p class="heading-sample__label">H1 – 64px / Line 72px</p>
+                <p class="heading-sample__text" style="font-size: 64px; line-height: 72px; font-weight: 700;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H2 – 56px / Line 64px</p>
+                <p class="heading-sample__text" style="font-size: 56px; line-height: 64px; font-weight: 700;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H3 – 48px / Line 56px</p>
+                <p class="heading-sample__text" style="font-size: 48px; line-height: 56px; font-weight: 700;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H4 – 40px / Line 48px</p>
+                <p class="heading-sample__text" style="font-size: 40px; line-height: 48px; font-weight: 700;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H5 – 32px / Line 40px</p>
+                <p class="heading-sample__text" style="font-size: 32px; line-height: 40px; font-weight: 700;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H6 – 24px / Line 32px</p>
+                <p class="heading-sample__text" style="font-size: 24px; line-height: 32px; font-weight: 700;">Aa</p>
+              </div>
+            </div>
+          </div>
+          <div class="heading-column">
+            <div class="heading-column__header">Uppercase</div>
+            <div class="heading-column__body">
+              <div class="heading-sample">
+                <p class="heading-sample__label">H1 – 64px / Line 72px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 64px; line-height: 72px; font-weight: 700; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H2 – 56px / Line 64px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 56px; line-height: 64px; font-weight: 700; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H3 – 48px / Line 56px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 48px; line-height: 56px; font-weight: 700; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H4 – 40px / Line 48px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 40px; line-height: 48px; font-weight: 700; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H5 – 32px / Line 40px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 32px; line-height: 40px; font-weight: 700; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H6 – 24px / Line 32px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 24px; line-height: 32px; font-weight: 700; text-transform: uppercase;">Aa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semi Bold Headings -->
+        <h3 class="subsection-title">Semi Bold (600)</h3>
+        <div class="heading-grid">
+          <div class="heading-column">
+            <div class="heading-column__header">Sentence Case</div>
+            <div class="heading-column__body">
+              <div class="heading-sample">
+                <p class="heading-sample__label">H1 – 64px / Line 72px</p>
+                <p class="heading-sample__text" style="font-size: 64px; line-height: 72px; font-weight: 600;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H2 – 56px / Line 64px</p>
+                <p class="heading-sample__text" style="font-size: 56px; line-height: 64px; font-weight: 600;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H3 – 48px / Line 56px</p>
+                <p class="heading-sample__text" style="font-size: 48px; line-height: 56px; font-weight: 600;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H4 – 40px / Line 48px</p>
+                <p class="heading-sample__text" style="font-size: 40px; line-height: 48px; font-weight: 600;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H5 – 32px / Line 40px</p>
+                <p class="heading-sample__text" style="font-size: 32px; line-height: 40px; font-weight: 600;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H6 – 24px / Line 32px</p>
+                <p class="heading-sample__text" style="font-size: 24px; line-height: 32px; font-weight: 600;">Aa</p>
+              </div>
+            </div>
+          </div>
+          <div class="heading-column">
+            <div class="heading-column__header">Uppercase</div>
+            <div class="heading-column__body">
+              <div class="heading-sample">
+                <p class="heading-sample__label">H1 – 64px / Line 72px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 64px; line-height: 72px; font-weight: 600; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H2 – 56px / Line 64px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 56px; line-height: 64px; font-weight: 600; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H3 – 48px / Line 56px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 48px; line-height: 56px; font-weight: 600; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H4 – 40px / Line 48px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 40px; line-height: 48px; font-weight: 600; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H5 – 32px / Line 40px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 32px; line-height: 40px; font-weight: 600; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H6 – 24px / Line 32px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 24px; line-height: 32px; font-weight: 600; text-transform: uppercase;">Aa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regular Headings -->
+        <h3 class="subsection-title">Regular (400)</h3>
+        <div class="heading-grid">
+          <div class="heading-column">
+            <div class="heading-column__header">Sentence Case</div>
+            <div class="heading-column__body">
+              <div class="heading-sample">
+                <p class="heading-sample__label">H1 – 64px / Line 72px</p>
+                <p class="heading-sample__text" style="font-size: 64px; line-height: 72px; font-weight: 400;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H2 – 56px / Line 64px</p>
+                <p class="heading-sample__text" style="font-size: 56px; line-height: 64px; font-weight: 400;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H3 – 48px / Line 56px</p>
+                <p class="heading-sample__text" style="font-size: 48px; line-height: 56px; font-weight: 400;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H4 – 40px / Line 48px</p>
+                <p class="heading-sample__text" style="font-size: 40px; line-height: 48px; font-weight: 400;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H5 – 32px / Line 40px</p>
+                <p class="heading-sample__text" style="font-size: 32px; line-height: 40px; font-weight: 400;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H6 – 24px / Line 32px</p>
+                <p class="heading-sample__text" style="font-size: 24px; line-height: 32px; font-weight: 400;">Aa</p>
+              </div>
+            </div>
+          </div>
+          <div class="heading-column">
+            <div class="heading-column__header">Uppercase</div>
+            <div class="heading-column__body">
+              <div class="heading-sample">
+                <p class="heading-sample__label">H1 – 64px / Line 72px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 64px; line-height: 72px; font-weight: 400; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H2 – 56px / Line 64px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 56px; line-height: 64px; font-weight: 400; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H3 – 48px / Line 56px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 48px; line-height: 56px; font-weight: 400; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H4 – 40px / Line 48px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 40px; line-height: 48px; font-weight: 400; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H5 – 32px / Line 40px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 32px; line-height: 40px; font-weight: 400; text-transform: uppercase;">Aa</p>
+              </div>
+              <div class="heading-sample">
+                <p class="heading-sample__label">H6 – 24px / Line 32px / Uppercase</p>
+                <p class="heading-sample__text" style="font-size: 24px; line-height: 32px; font-weight: 400; text-transform: uppercase;">Aa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <h4 class="info-note__title">Usage Examples</h4>
+          <p class="info-note__text">
+            <strong>H6</strong> is commonly used as a header for cards (e.g., "Payment Status", "Loan Details").<br>
+            <strong>H5 (Regular-Bold/Uppercase)</strong> is used as headers for ads (e.g., "Less Clutter. More Clarity.").
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Body Text Styles Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">4. Body Text Styles</h2>
+          <p class="section-description">
+            Body text is optimized for readability in long-form content. Each size supports Regular, Semi Bold, and Bold weights.
+          </p>
+        </div>
+
+        <div class="body-scale">
+          <!-- Body 18px -->
+          <div class="body-group">
+            <div class="body-group__header">Body – 18px / Line Height 24px</div>
+            <div class="body-group__content">
+              <div class="body-sample">
+                <p class="body-sample__label">Regular</p>
+                <p class="body-sample__text" style="font-size: 18px; line-height: 24px; font-weight: 400;">Aa – Body 18px Regular</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Semi Bold</p>
+                <p class="body-sample__text" style="font-size: 18px; line-height: 24px; font-weight: 600;">Aa – Body 18px Semi Bold</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Bold</p>
+                <p class="body-sample__text" style="font-size: 18px; line-height: 24px; font-weight: 700;">Aa – Body 18px Bold</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body 16px -->
+          <div class="body-group">
+            <div class="body-group__header">Body – 16px / Line Height 24px</div>
+            <div class="body-group__content">
+              <div class="body-sample">
+                <p class="body-sample__label">Regular</p>
+                <p class="body-sample__text" style="font-size: 16px; line-height: 24px; font-weight: 400;">Aa – Body 16px Regular</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Semi Bold</p>
+                <p class="body-sample__text" style="font-size: 16px; line-height: 24px; font-weight: 600;">Aa – Body 16px Semi Bold</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Bold</p>
+                <p class="body-sample__text" style="font-size: 16px; line-height: 24px; font-weight: 700;">Aa – Body 16px Bold</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body 14px -->
+          <div class="body-group">
+            <div class="body-group__header">Body – 14px / Line Height 20px</div>
+            <div class="body-group__content">
+              <div class="body-sample">
+                <p class="body-sample__label">Regular</p>
+                <p class="body-sample__text" style="font-size: 14px; line-height: 20px; font-weight: 400;">Aa – Body 14px Regular</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Semi Bold</p>
+                <p class="body-sample__text" style="font-size: 14px; line-height: 20px; font-weight: 600;">Aa – Body 14px Semi Bold</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Bold</p>
+                <p class="body-sample__text" style="font-size: 14px; line-height: 20px; font-weight: 700;">Aa – Body 14px Bold</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <h4 class="info-note__title">Sub-Heading Usage</h4>
+          <p class="info-note__text">
+            Body Text (18px – Semi-Bold or Bold only) can be used as a sub-heading. Example: "How to Prepare for an Unexpected Disaster", "Disaster Preparation and Actions to Take During a Disaster Event" – all 18px with Semi-Bold weight.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Caption & Meta Text Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">5. Caption & Meta Text</h2>
+          <p class="section-description">
+            Used for supporting information, timestamps, helper text, and metadata.
+          </p>
+        </div>
+
+        <div class="body-scale">
+          <!-- Caption 12px -->
+          <div class="body-group">
+            <div class="body-group__header">Caption – 12px / Line Height 18px</div>
+            <div class="body-group__content">
+              <div class="body-sample">
+                <p class="body-sample__label">Regular</p>
+                <p class="body-sample__text" style="font-size: 12px; line-height: 18px; font-weight: 400;">Aa – Caption 12px Regular</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Semi Bold</p>
+                <p class="body-sample__text" style="font-size: 12px; line-height: 18px; font-weight: 600;">Aa – Caption 12px Semi Bold</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Bold</p>
+                <p class="body-sample__text" style="font-size: 12px; line-height: 18px; font-weight: 700;">Aa – Caption 12px Bold</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta 10px -->
+          <div class="body-group">
+            <div class="body-group__header">Meta – 10px / Line Height 14px</div>
+            <div class="body-group__content">
+              <div class="body-sample">
+                <p class="body-sample__label">Regular</p>
+                <p class="body-sample__text" style="font-size: 10px; line-height: 14px; font-weight: 400;">Aa – Meta 10px Regular</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Semi Bold</p>
+                <p class="body-sample__text" style="font-size: 10px; line-height: 14px; font-weight: 600;">Aa – Meta 10px Semi Bold</p>
+              </div>
+              <div class="body-sample">
+                <p class="body-sample__label">Bold</p>
+                <p class="body-sample__text" style="font-size: 10px; line-height: 14px; font-weight: 700;">Aa – Meta 10px Bold</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-note">
+          <h4 class="info-note__title">Example Usage</h4>
+          <p class="info-note__text">
+            Footer text like "2025 LoanCare LLC, All Rights Reserved" uses 12px Caption style.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Type Scale Reference Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">6. Type Scale Reference</h2>
+          <p class="section-description">
+            Complete reference of all typography styles with their specifications.
+          </p>
+        </div>
+
+        <table class="usage-table">
+          <thead>
+            <tr>
+              <th>Style</th>
+              <th>Size</th>
+              <th>Line Height</th>
+              <th>Weights</th>
+              <th>Case Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="usage-table__style">H1</td>
+              <td class="usage-table__value">64px</td>
+              <td class="usage-table__value">72px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">H2</td>
+              <td class="usage-table__value">56px</td>
+              <td class="usage-table__value">64px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">H3</td>
+              <td class="usage-table__value">48px</td>
+              <td class="usage-table__value">56px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">H4</td>
+              <td class="usage-table__value">40px</td>
+              <td class="usage-table__value">48px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">H5</td>
+              <td class="usage-table__value">32px</td>
+              <td class="usage-table__value">40px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">H6</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">32px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">Body Large</td>
+              <td class="usage-table__value">18px</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">Body</td>
+              <td class="usage-table__value">16px</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">Body Small</td>
+              <td class="usage-table__value">14px</td>
+              <td class="usage-table__value">20px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">Caption</td>
+              <td class="usage-table__value">12px</td>
+              <td class="usage-table__value">18px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+            <tr>
+              <td class="usage-table__style">Meta</td>
+              <td class="usage-table__value">10px</td>
+              <td class="usage-table__value">14px</td>
+              <td class="usage-table__value">Regular, Semi Bold, Bold</td>
+              <td class="usage-table__value">Sentence, Uppercase</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 7. Usage Guidelines Section -->
+      <section class="typography-section">
+        <div class="section-header">
+          <h2 class="section-title">7. Usage Guidelines</h2>
+          <p class="section-description">
+            Follow these guidelines to maintain typographic consistency and accessibility.
+          </p>
+        </div>
+
+        <div class="guidelines">
+          <div class="guideline-card">
+            <div class="guideline-card__header guideline-card__header--do">✓ Do's</div>
+            <ul class="guideline-card__list guideline-card__list--do">
+              <li>Use <strong>Bold</strong> for primary headings and strong emphasis</li>
+              <li>Use <strong>Semi Bold</strong> for secondary emphasis and sub-sections</li>
+              <li>Use <strong>Regular</strong> for body text and long reading content</li>
+              <li>Maintain defined line heights to preserve vertical rhythm</li>
+              <li>Use sentence case for most headings and content</li>
+            </ul>
+          </div>
+          <div class="guideline-card">
+            <div class="guideline-card__header guideline-card__header--dont">✕ Don'ts</div>
+            <ul class="guideline-card__list guideline-card__list--dont">
+              <li>Avoid excessive use of uppercase to maintain readability</li>
+              <li>Don't use uppercase for long paragraphs</li>
+              <li>Don't mix too many weights in a single section</li>
+              <li>Avoid using body text smaller than 14px for main content</li>
+              <li>Don't ignore line height specifications</li>
+            </ul>
+          </div>
+          <div class="guideline-card">
+            <div class="guideline-card__header guideline-card__header--note">Accessibility Notes</div>
+            <ul class="guideline-card__list guideline-card__list--note">
+              <li>Text colors provide sufficient contrast on white and dark backgrounds</li>
+              <li>Minimum body text size recommended: <strong>14px</strong></li>
+              <li>Use uppercase sparingly – only for labels, tabs, categorization, or ads</li>
+              <li>Maintain color contrast ratio of at least 4.5:1 for body text</li>
+              <li>Use #121212 for primary text on light backgrounds</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section--sm">
+      <p><a href="../index.html" style="color: var(--link-default);">← Back to Design System</a></p>
+    </footer>
+  </div>
+</body>
+</html>

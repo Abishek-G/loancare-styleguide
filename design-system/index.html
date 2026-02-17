@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoanCare Design System</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <style>
+    /* ===========================================
+       Design System Index Styles
+       =========================================== */
+
+    .hero {
+      padding: 12px 24px;
+      background: #00263A;
+    }
+
+    .hero__logo {
+      display: inline-block;
+    }
+
+    .hero__logo img {
+      display: block;
+      height: 32px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .hero__title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-medium);
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: var(--spacing-2);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero__subtitle {
+      font-size: var(--font-size-sm);
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-neutral-900);
+      margin-bottom: var(--spacing-6);
+    }
+
+    /* Navigation Cards */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-6);
+    }
+
+    .nav-card {
+      display: block;
+      padding: var(--spacing-6);
+      background-color: var(--color-neutral-0);
+      border: 1px solid var(--color-neutral-200);
+      border-radius: var(--radius-xl);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-card:hover {
+      border-color: var(--color-primary-300);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .nav-card__icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-primary-100);
+      color: var(--color-primary-600);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--spacing-4);
+    }
+
+    .nav-card__title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-neutral-900);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .nav-card__description {
+      font-size: var(--font-size-sm);
+      color: var(--color-neutral-600);
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* Token Preview */
+    .token-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-4);
+      padding: var(--spacing-6);
+      background-color: var(--color-neutral-50);
+      border-radius: var(--radius-xl);
+    }
+
+    .token-group {
+      background-color: var(--color-neutral-0);
+      padding: var(--spacing-4);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-neutral-200);
+    }
+
+    .token-group__title {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-neutral-500);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: var(--spacing-1);
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-neutral-200);
+    }
+
+    .spacing-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-1);
+    }
+
+    .spacing-bar {
+      height: 8px;
+      background-color: var(--color-primary-400);
+      border-radius: var(--radius-sm);
+    }
+
+    .radius-samples {
+      display: flex;
+      gap: var(--spacing-2);
+      align-items: flex-end;
+    }
+
+    .radius-sample {
+      width: 32px;
+      height: 32px;
+      background-color: var(--color-primary-100);
+      border: 2px solid var(--color-primary-400);
+    }
+
+    .font-sample {
+      font-size: var(--font-size-lg);
+      color: var(--color-neutral-700);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: var(--spacing-8) 0;
+      border-top: 1px solid var(--color-neutral-200);
+      margin-top: var(--spacing-12);
+    }
+
+    .footer__text {
+      font-size: var(--font-size-sm);
+      color: var(--color-neutral-500);
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header -->
+  <nav class="hero">
+    <a href="index.html" class="hero__logo">
+      <img src="img/logo.svg" alt="LoanCare Design System">
+    </a>
+  </nav>
+
+  <main class="container">
+    <!-- Components Section -->
+    <section class="section">
+      <h2 class="section-title">Foundation</h2>
+      <div class="nav-grid">
+        <!-- Colors -->
+        <a href="components/colors.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Colors</h3>
+          <p class="nav-card__description">Color primitives, semantic tokens, status labels, chart colors, and accessibility guidelines.</p>
+        </a>
+
+        <!-- Typography -->
+        <a href="components/typography.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 7 4 4 20 4 20 7"/>
+              <line x1="9" y1="20" x2="15" y2="20"/>
+              <line x1="12" y1="4" x2="12" y2="20"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Typography</h3>
+          <p class="nav-card__description">Headings, body text, font weights, text colors, and inline text elements.</p>
+        </a>
+
+        <!-- Spacing -->
+        <a href="components/spacing.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="8" y1="3" x2="8" y2="21"/>
+              <line x1="16" y1="3" x2="16" y2="21"/>
+              <line x1="3" y1="8" x2="21" y2="8"/>
+              <line x1="3" y1="16" x2="21" y2="16"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Spacing</h3>
+          <p class="nav-card__description">Spacing scale from 2px to 64px with usage guidelines and component examples.</p>
+        </a>
+
+        <!-- Icons -->
+        <a href="components/icons.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Icons</h3>
+          <p class="nav-card__description">Icon style guidelines, usage scenarios, interaction behavior, and accessibility requirements.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Components Section -->
+    <section class="section">
+      <h2 class="section-title">Components</h2>
+      <div class="nav-grid">
+        <!-- Buttons -->
+        <a href="components/buttons.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="8" width="18" height="8" rx="2"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Buttons</h3>
+          <p class="nav-card__description">Primary, secondary, outline, and ghost button variants with multiple sizes and states.</p>
+        </a>
+
+        <!-- Inputs -->
+        <a href="components/inputs.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="6" width="18" height="12" rx="2"/>
+              <line x1="7" y1="12" x2="7" y2="12"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Inputs</h3>
+          <p class="nav-card__description">Text fields, selects, checkboxes, radio buttons, toggles, and form validation states.</p>
+        </a>
+
+        <!-- Cards -->
+        <a href="components/cards.html" class="nav-card">
+          <div class="nav-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+            </svg>
+          </div>
+          <h3 class="nav-card__title">Cards</h3>
+          <p class="nav-card__description">Content containers with headers, footers, images, and interactive variants.</p>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Design Tokens Preview -->
+    <section class="section">
+      <h2 class="section-title">Design Tokens</h2>
+      <div class="token-preview">
+        <!-- Colors -->
+        <div class="token-group">
+          <h3 class="token-group__title">Colors</h3>
+          <div class="color-swatches">
+            <div class="color-swatch" style="background-color: var(--color-primary-500);"></div>
+            <div class="color-swatch" style="background-color: var(--color-secondary-500);"></div>
+            <div class="color-swatch" style="background-color: var(--color-accent-500);"></div>
+            <div class="color-swatch" style="background-color: var(--color-neutral-700);"></div>
+            <div class="color-swatch" style="background-color: var(--color-neutral-900);"></div>
+          </div>
+        </div>
+
+        <!-- Spacing -->
+        <div class="token-group">
+          <h3 class="token-group__title">Spacing</h3>
+          <div class="spacing-bars">
+            <div class="spacing-bar" style="width: var(--spacing-4);"></div>
+            <div class="spacing-bar" style="width: var(--spacing-6);"></div>
+            <div class="spacing-bar" style="width: var(--spacing-8);"></div>
+          </div>
+        </div>
+
+        <!-- Border Radius -->
+        <div class="token-group">
+          <h3 class="token-group__title">Radius</h3>
+          <div class="radius-samples">
+            <div class="radius-sample" style="border-radius: var(--radius-sm);"></div>
+            <div class="radius-sample" style="border-radius: var(--radius-md);"></div>
+            <div class="radius-sample" style="border-radius: var(--radius-lg);"></div>
+            <div class="radius-sample" style="border-radius: var(--radius-full);"></div>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="token-group">
+          <h3 class="token-group__title">Typography</h3>
+          <p class="font-sample" style="font-weight: var(--font-weight-regular);">Aa</p>
+          <p style="font-size: var(--font-size-xs); color: var(--color-neutral-500);">Open Sans</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section class="section">
+      <h2 class="section-title">Getting Started</h2>
+      <div class="nav-card" style="cursor: default;">
+        <h3 class="nav-card__title">Usage</h3>
+        <p class="nav-card__description mb-4">Include the CSS files in your HTML to start using the design system:</p>
+        <pre><code>&lt;link rel="stylesheet" href="css/tokens.css"&gt;
+&lt;link rel="stylesheet" href="css/base.css"&gt;
+&lt;link rel="stylesheet" href="css/layout.css"&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">© 2025 LoanCare, LLC. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

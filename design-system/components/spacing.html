@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid, Spacing & Layout | Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <style>
+    /* ===========================================
+       Site Header
+       =========================================== */
+    .site-header {
+      background-color: #00263A;
+      padding: 12px 24px;
+    }
+    .site-header__logo {
+      display: inline-block;
+    }
+    .site-header__logo img {
+      display: block;
+      height: 32px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    /* ===========================================
+       Grid, Spacing & Layout Documentation Styles
+       =========================================== */
+
+    .spacing-section {
+      padding: var(--spacing-8) 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .spacing-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: var(--spacing-6);
+    }
+
+    .section-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .section-description {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      max-width: 700px;
+      line-height: var(--line-height-relaxed);
+    }
+
+    .subsection-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-4);
+      margin-top: var(--spacing-6);
+    }
+
+    /* Key Points List */
+    .key-points {
+      list-style: none;
+      padding: 0;
+      margin: var(--spacing-4) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .key-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-normal);
+    }
+
+    .key-points li::before {
+      content: "✓";
+      color: var(--color-success-900);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    /* Grid Specs Cards */
+    .grid-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .grid-spec-card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .grid-spec-card__header {
+      padding: var(--spacing-4);
+      background: var(--surface-primary);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .grid-spec-card__title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-brand-primary);
+      margin-bottom: var(--spacing-1);
+    }
+
+    .grid-spec-card__subtitle {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+    }
+
+    .grid-spec-card__body {
+      padding: var(--spacing-4);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-2) 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-row__label {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .spec-row__value {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+    }
+
+    /* Grid Visual Demo */
+    .grid-visual {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-4);
+      margin-top: var(--spacing-4);
+    }
+
+    .grid-visual__container {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      padding: var(--spacing-3);
+      background: var(--surface-default);
+      border-radius: var(--radius-md);
+    }
+
+    .grid-visual__column {
+      height: 60px;
+      background: linear-gradient(135deg, var(--color-primary-50), var(--color-primary-300));
+      border-radius: var(--radius-sm);
+      flex: 1;
+      max-width: 60px;
+    }
+
+    .grid-visual__label {
+      text-align: center;
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      margin-top: var(--spacing-2);
+    }
+
+    /* Usage Guidelines */
+    .usage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--spacing-4);
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .usage-table th,
+    .usage-table td {
+      padding: var(--spacing-3) var(--spacing-4);
+      text-align: left;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .usage-table th {
+      background: var(--surface-subtle);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .usage-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .usage-table__token {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-sm);
+      color: var(--text-brand-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .usage-table__value {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Spacing Scale */
+    .spacing-scale {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+
+    .spacing-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      padding: var(--spacing-3) var(--spacing-4);
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+    }
+
+    .spacing-item__value {
+      width: 48px;
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-brand-primary);
+      text-align: center;
+    }
+
+    .spacing-item__bar {
+      height: 24px;
+      background: linear-gradient(135deg, var(--color-primary-300), var(--color-primary-500));
+      border-radius: var(--radius-sm);
+      min-width: 2px;
+    }
+
+    .spacing-item__info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spacing-item__token {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+    }
+
+    .spacing-item__usage {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+    }
+
+    /* Do's and Don'ts */
+    .dos-donts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .dos-donts__card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .dos-donts__header {
+      padding: var(--spacing-4);
+      border-bottom: 1px solid var(--border-default);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .dos-donts__header--do {
+      background: var(--status-success-surface);
+      color: var(--status-success-text);
+    }
+
+    .dos-donts__header--dont {
+      background: var(--status-error-surface);
+      color: var(--status-error-text);
+    }
+
+    .dos-donts__list {
+      list-style: none;
+      padding: var(--spacing-4);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+
+    .dos-donts__list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-3);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-normal);
+    }
+
+    .dos-donts__list--do li::before {
+      content: "✓";
+      color: var(--color-success-900);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    .dos-donts__list--dont li::before {
+      content: "✕";
+      color: var(--color-error-900);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    /* Auto Layout Tips */
+    .auto-layout-tips {
+      background: var(--surface-primary);
+      border-left: 4px solid var(--color-primary-500);
+      padding: var(--spacing-4);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      margin-top: var(--spacing-6);
+    }
+
+    .auto-layout-tips__title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-brand-primary);
+      margin-bottom: var(--spacing-3);
+    }
+
+    .auto-layout-tips__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .auto-layout-tips__list li {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      padding-left: var(--spacing-4);
+      position: relative;
+    }
+
+    .auto-layout-tips__list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--text-brand-primary);
+    }
+
+    /* Visual Spacing Demo */
+    .visual-demo {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-6);
+      margin-top: var(--spacing-4);
+    }
+
+    .visual-demo__row {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--spacing-4);
+    }
+
+    .visual-demo__row:last-child {
+      margin-bottom: 0;
+    }
+
+    .visual-demo__label {
+      width: 80px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-primary);
+    }
+
+    .visual-demo__boxes {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-1);
+    }
+
+    .visual-demo__box {
+      width: 40px;
+      height: 40px;
+      background: var(--color-primary-50);
+      border: 1px solid var(--color-primary-300);
+      border-radius: var(--radius-md);
+    }
+
+    .visual-demo__spacer {
+      background: var(--color-chart-principal);
+      opacity: 0.3;
+      height: 40px;
+    }
+
+    .visual-demo__spacer-label {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      margin-left: var(--spacing-2);
+    }
+
+    /* Demo Components */
+    .demo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+    }
+
+    .demo-btn--secondary {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border: 1px solid var(--btn-secondary-border);
+    }
+
+    /* Example Cards */
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: var(--spacing-6);
+      margin-top: var(--spacing-6);
+    }
+
+    .example-card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .example-card__header {
+      padding: var(--spacing-4);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border-default);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+    }
+
+    .example-card__body {
+      padding: var(--spacing-4);
+    }
+
+    .demo-card {
+      background: var(--surface-default);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .demo-card__section {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .demo-card__section:last-child {
+      border-bottom: none;
+    }
+
+    .demo-label {
+      font-size: var(--font-size-xs);
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .demo-value {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+    }
+
+    .demo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .demo-row:first-child {
+      padding-top: 0;
+    }
+
+    .demo-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .demo-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: var(--status-warning-surface);
+      color: var(--status-warning-text);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .demo-btn--block {
+      width: 100%;
+    }
+
+    /* Minimum Width Note */
+    .min-width-note {
+      background: var(--surface-primary);
+      border-left: 4px solid var(--color-primary-500);
+      padding: var(--spacing-4);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      margin-top: var(--spacing-6);
+    }
+
+    .min-width-note__title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-brand-primary);
+      margin-bottom: var(--spacing-1);
+    }
+
+    .min-width-note__text {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header -->
+  <nav class="site-header">
+    <a href="../index.html" class="site-header__logo">
+      <img src="../img/logo.svg" alt="LoanCare Design System">
+    </a>
+  </nav>
+
+  <div class="container">
+    <header class="section--sm">
+      <h1>Grid, Spacing & Layout Guidelines</h1>
+      <p>Web Application Layout System for LoanCare</p>
+    </header>
+
+    <main>
+      <!-- 1. Overview Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">1. Overview</h2>
+          <p class="section-description">
+            This documentation defines the web application grid, spacing, and layout system for the LoanCare application. It is optimized for desktop and tablet experiences, supporting data-dense workflows such as dashboard overview, escrow, statements, payments, and financial assistance applications.
+          </p>
+        </div>
+
+        <ul class="key-points">
+          <li>Consistent alignment across desktop, tablet, and mobile</li>
+          <li>Predictable responsive behavior across breakpoints</li>
+          <li>High readability for financial assistance applications like financial hardship, refinance</li>
+          <li>Clear UX-to-development handoff to the development team</li>
+        </ul>
+      </section>
+
+      <!-- 2. Web Grid System Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">2. Web Grid System</h2>
+          <p class="section-description">
+            The grid system supports complex multi-column layouts while maintaining visual order across all device sizes.
+          </p>
+        </div>
+
+        <div class="grid-specs">
+          <!-- Desktop Grid -->
+          <div class="grid-spec-card">
+            <div class="grid-spec-card__header">
+              <h3 class="grid-spec-card__title">Desktop</h3>
+              <span class="grid-spec-card__subtitle">≥ 1280px</span>
+            </div>
+            <div class="grid-spec-card__body">
+              <div class="spec-row">
+                <span class="spec-row__label">Grid Type</span>
+                <span class="spec-row__value">Column-based</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Columns</span>
+                <span class="spec-row__value">12</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Gutter</span>
+                <span class="spec-row__value">24px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Outer Margins</span>
+                <span class="spec-row__value">24px → 32px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Max Content Width</span>
+                <span class="spec-row__value">1200px → 1620px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Alignment</span>
+                <span class="spec-row__value">Centered</span>
+              </div>
+            </div>
+            <div class="grid-visual">
+              <div class="grid-visual__container">
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+              </div>
+              <p class="grid-visual__label">12 Columns • 24px Gutter</p>
+            </div>
+          </div>
+
+          <!-- Tablet Grid -->
+          <div class="grid-spec-card">
+            <div class="grid-spec-card__header">
+              <h3 class="grid-spec-card__title">Tablet</h3>
+              <span class="grid-spec-card__subtitle">768px – 1279px</span>
+            </div>
+            <div class="grid-spec-card__body">
+              <div class="spec-row">
+                <span class="spec-row__label">Grid Type</span>
+                <span class="spec-row__value">Column-based</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Columns</span>
+                <span class="spec-row__value">8</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Gutter</span>
+                <span class="spec-row__value">16px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Outer Margins</span>
+                <span class="spec-row__value">24px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Max Width</span>
+                <span class="spec-row__value">Fluid</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Alignment</span>
+                <span class="spec-row__value">Centered</span>
+              </div>
+            </div>
+            <div class="grid-visual">
+              <div class="grid-visual__container">
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+              </div>
+              <p class="grid-visual__label">8 Columns • 16px Gutter</p>
+            </div>
+          </div>
+
+          <!-- Mobile Grid -->
+          <div class="grid-spec-card">
+            <div class="grid-spec-card__header">
+              <h3 class="grid-spec-card__title">Mobile</h3>
+              <span class="grid-spec-card__subtitle">≤ 767px</span>
+            </div>
+            <div class="grid-spec-card__body">
+              <div class="spec-row">
+                <span class="spec-row__label">Grid Type</span>
+                <span class="spec-row__value">Column-based</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Columns</span>
+                <span class="spec-row__value">4</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Gutter</span>
+                <span class="spec-row__value">8px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Outer Margins</span>
+                <span class="spec-row__value">16px</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Max Width</span>
+                <span class="spec-row__value">Fluid</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__label">Alignment</span>
+                <span class="spec-row__value">Full-width / Centered</span>
+              </div>
+            </div>
+            <div class="grid-visual">
+              <div class="grid-visual__container">
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+                <div class="grid-visual__column"></div>
+              </div>
+              <p class="grid-visual__label">4 Columns • 8px Gutter</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--spacing-4); font-size: var(--font-size-sm); color: var(--text-tertiary);">
+          <strong>Note:</strong> Mobile layouts prioritize readability and vertical flow. Content should stack vertically with minimal horizontal complexity.
+        </p>
+      </section>
+
+      <!-- 3. Responsive Grid Options Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">3. Responsive Breakpoints</h2>
+          <p class="section-description">
+            The grid adapts fluidly across breakpoints while maintaining consistent spacing and alignment rules.
+          </p>
+        </div>
+
+        <table class="usage-table">
+          <thead>
+            <tr>
+              <th>Breakpoint</th>
+              <th>Width Range</th>
+              <th>Columns</th>
+              <th>Gutter</th>
+              <th>Margin</th>
+              <th>Max Width</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="usage-table__token">Desktop</td>
+              <td class="usage-table__value">≥ 1280px</td>
+              <td class="usage-table__value">12</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">Fluid</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">Tablet</td>
+              <td class="usage-table__value">768 – 1279px</td>
+              <td class="usage-table__value">8</td>
+              <td class="usage-table__value">16px</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">Fluid</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">Mobile</td>
+              <td class="usage-table__value">≤ 767px</td>
+              <td class="usage-table__value">4</td>
+              <td class="usage-table__value">8px</td>
+              <td class="usage-table__value">16px</td>
+              <td class="usage-table__value">Fluid</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="auto-layout-tips">
+          <h4 class="auto-layout-tips__title">Auto Layout Usage (Figma/Dev)</h4>
+          <ul class="auto-layout-tips__list">
+            <li>Use vertical Auto Layout for screen-level containers</li>
+            <li>Apply 8px / 16px spacing tokens to control rhythm</li>
+            <li>Enable "hug contents" for cards and list items</li>
+            <li>Avoid absolute positioning unless strictly necessary</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Design Guidelines Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">4. Design & Usage Guidelines</h2>
+          <p class="section-description">
+            Follow these guidelines to ensure consistent layouts across the application.
+          </p>
+        </div>
+
+        <div class="dos-donts">
+          <div class="dos-donts__card">
+            <div class="dos-donts__header dos-donts__header--do">✓ Do's</div>
+            <ul class="dos-donts__list dos-donts__list--do">
+              <li>Align all components strictly to grid columns</li>
+              <li>Maintain consistent gutters across pages</li>
+              <li>Center content within the max-width container</li>
+              <li>Use spacing tokens for all margins and padding</li>
+              <li>Stack content vertically on mobile</li>
+            </ul>
+          </div>
+          <div class="dos-donts__card">
+            <div class="dos-donts__header dos-donts__header--dont">✕ Don'ts</div>
+            <ul class="dos-donts__list dos-donts__list--dont">
+              <li>Do not place content outside grid margins</li>
+              <li>Avoid edge-to-edge layouts on large screens</li>
+              <li>Do not mix different column systems on one page</li>
+              <li>Avoid arbitrary spacing values not in the scale</li>
+              <li>Do not use absolute positioning for layout</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Spacing Scale Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">5. Spacing & Padding System</h2>
+          <p class="section-description">
+            This spacing system maintains visual rhythm across large screens and dense layouts. Use these consistent values for padding, margins, and gaps.
+          </p>
+        </div>
+
+        <div class="spacing-scale">
+          <div class="spacing-item">
+            <span class="spacing-item__value">2</span>
+            <div class="spacing-item__bar" style="width: 2px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-0-5</span>
+              <span class="spacing-item__usage">Hairline spacing, icon alignment only</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">4</span>
+            <div class="spacing-item__bar" style="width: 4px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-1</span>
+              <span class="spacing-item__usage">Minor internal adjustments</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">8</span>
+            <div class="spacing-item__bar" style="width: 8px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-2</span>
+              <span class="spacing-item__usage">Icon–text, icon-icon spacing</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">12</span>
+            <div class="spacing-item__bar" style="width: 12px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-3</span>
+              <span class="spacing-item__usage">Small group separation inside components or cards</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">16</span>
+            <div class="spacing-item__bar" style="width: 16px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-4</span>
+              <span class="spacing-item__usage">Separation between related content blocks</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">20</span>
+            <div class="spacing-item__bar" style="width: 20px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-5</span>
+              <span class="spacing-item__usage">Standard padding for cards and sections</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">24</span>
+            <div class="spacing-item__bar" style="width: 24px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-6</span>
+              <span class="spacing-item__usage">Section spacing within a screen, separation between content blocks</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">32</span>
+            <div class="spacing-item__bar" style="width: 32px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-8</span>
+              <span class="spacing-item__usage">Major content separation</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">40</span>
+            <div class="spacing-item__bar" style="width: 40px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-10</span>
+              <span class="spacing-item__usage">Page-level grouping or emphasis</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">48</span>
+            <div class="spacing-item__bar" style="width: 48px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-12</span>
+              <span class="spacing-item__usage">Large vertical breaks (rare use)</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">56</span>
+            <div class="spacing-item__bar" style="width: 56px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-14</span>
+              <span class="spacing-item__usage">Section dividers in long-scroll pages</span>
+            </div>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__value">64</span>
+            <div class="spacing-item__bar" style="width: 64px;"></div>
+            <div class="spacing-item__info">
+              <span class="spacing-item__token">--spacing-16</span>
+              <span class="spacing-item__usage">Screen-level separation (use sparingly)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Grid & Layout Spacing Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">6. Grid & Layout Gaps</h2>
+          <p class="section-description">
+            Standard gap values for flexbox and CSS grid layouts. Use consistent gaps between cards, rows, and content sections.
+          </p>
+        </div>
+
+        <table class="usage-table">
+          <thead>
+            <tr>
+              <th>Gap</th>
+              <th>Token</th>
+              <th>Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="usage-table__token">8px</td>
+              <td class="usage-table__value">--spacing-2</td>
+              <td class="usage-table__value">Inline elements, icon + text, tight button groups</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">12px</td>
+              <td class="usage-table__value">--spacing-3</td>
+              <td class="usage-table__value">Form field groups, compact card grids</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">16px</td>
+              <td class="usage-table__value">--spacing-4</td>
+              <td class="usage-table__value">Info rows, list item gaps, table cell spacing</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">24px</td>
+              <td class="usage-table__value">--spacing-6</td>
+              <td class="usage-table__value">Card grids, section content, row spacing within cards</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">40px</td>
+              <td class="usage-table__value">--spacing-10</td>
+              <td class="usage-table__value">Card columns within dashboard layouts, major content blocks</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">48px</td>
+              <td class="usage-table__value">--spacing-12</td>
+              <td class="usage-table__value">Dashboard section spacing, pie chart legends</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top: var(--spacing-6);">
+          <h3 class="subsection-title">Visual Gap Examples</h3>
+          <div class="visual-demo">
+            <div class="visual-demo__row">
+              <span class="visual-demo__label">gap: 8px</span>
+              <div class="visual-demo__boxes">
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <div class="visual-demo__spacer" style="width: 8px;"></div>
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <span class="visual-demo__spacer-label">Icon + text, mobile gutter</span>
+              </div>
+            </div>
+            <div class="visual-demo__row">
+              <span class="visual-demo__label">gap: 16px</span>
+              <div class="visual-demo__boxes">
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <div class="visual-demo__spacer" style="width: 16px;"></div>
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <span class="visual-demo__spacer-label">Tablet gutter</span>
+              </div>
+            </div>
+            <div class="visual-demo__row">
+              <span class="visual-demo__label">gap: 24px</span>
+              <div class="visual-demo__boxes">
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <div class="visual-demo__spacer" style="width: 24px;"></div>
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <div class="visual-demo__spacer" style="width: 24px;"></div>
+                <div class="visual-demo__box" style="width: 60px;"></div>
+                <span class="visual-demo__spacer-label">Desktop gutter, card grids</span>
+              </div>
+            </div>
+            <div class="visual-demo__row">
+              <span class="visual-demo__label">gap: 40px</span>
+              <div class="visual-demo__boxes">
+                <div class="visual-demo__box" style="width: 80px;"></div>
+                <div class="visual-demo__spacer" style="width: 40px;"></div>
+                <div class="visual-demo__box" style="width: 80px;"></div>
+                <span class="visual-demo__spacer-label">Dashboard column spacing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Component Examples Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">7. Component Examples</h2>
+          <p class="section-description">
+            Real-world examples showing spacing applied to common UI patterns in the LoanCare application.
+          </p>
+        </div>
+
+        <div class="example-grid">
+          <!-- Payment Card Example -->
+          <div class="example-card">
+            <div class="example-card__header">Payment Status Card</div>
+            <div class="example-card__body">
+              <div class="demo-card">
+                <div class="demo-card__section" style="padding: 16px;">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                    <div class="demo-label">Payment Status</div>
+                    <span class="demo-status">Autopay Off</span>
+                  </div>
+                  <div style="margin-bottom: 16px;">
+                    <div class="demo-label" style="margin-bottom: 4px;">Current Balance</div>
+                    <div class="demo-value">$ 186,763.24</div>
+                  </div>
+                  <button class="demo-btn demo-btn--block" style="margin-bottom: 8px;">Make a Payment</button>
+                  <div style="text-align: center; font-size: 12px; color: var(--text-tertiary);">Payment due on December 07, 2025</div>
+                </div>
+                <div class="demo-card__section" style="padding: 16px;">
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">$ 1,765.57</div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Principal</span>
+                    <span style="font-size: 13px;">$ 992.18</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Interest</span>
+                    <span style="font-size: 13px;">$ 246.02</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Escrow</span>
+                    <span style="font-size: 13px;">$ 391.62</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loan Details Example -->
+          <div class="example-card">
+            <div class="example-card__header">Loan Details Card</div>
+            <div class="example-card__body">
+              <div class="demo-card">
+                <div class="demo-card__section" style="padding: 16px;">
+                  <div style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">Loan Details</div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Current Balance</span>
+                    <span style="font-size: 13px; font-weight: 500;">$ 186,763.24</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Interest Rate</span>
+                    <span style="font-size: 13px; font-weight: 500;">6.375%</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Interest Paid Last Year</span>
+                    <span style="font-size: 13px; font-weight: 500;">$ 6,329.18</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Type</span>
+                    <span style="font-size: 13px; font-weight: 500;">Conventional with PMI</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Down Payment Assistance</span>
+                    <span style="font-size: 13px; font-weight: 500;">$ 10,000.00</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Outstanding fee balance</span>
+                    <span style="font-size: 13px; font-weight: 500;">$ 0.00</span>
+                  </div>
+                </div>
+                <div class="demo-card__section" style="padding: 16px; text-align: center;">
+                  <a href="#" style="color: var(--link-default); font-size: 14px; font-weight: 500;">View More</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escrow Overview Example -->
+          <div class="example-card">
+            <div class="example-card__header">Escrow Overview Card</div>
+            <div class="example-card__body">
+              <div class="demo-card">
+                <div class="demo-card__section" style="padding: 16px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <span style="font-size: 16px; font-weight: 600;">Escrow Overview</span>
+                    <a href="#" style="color: var(--link-default); font-size: 13px;">View Escrow Details</a>
+                  </div>
+                  <div style="margin-bottom: 16px;">
+                    <div class="demo-label" style="margin-bottom: 4px;">Escrow Balance</div>
+                    <div class="demo-value">$ 3,024.24</div>
+                  </div>
+                </div>
+                <div class="demo-card__section" style="padding: 16px;">
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Escrow Breakdown</div>
+                  <div style="display: flex; justify-content: flex-end; gap: 24px; margin-bottom: 8px;">
+                    <span style="font-size: 11px; color: var(--text-tertiary); width: 70px; text-align: right;">Annual</span>
+                    <span style="font-size: 11px; color: var(--text-tertiary); width: 70px; text-align: right;">Monthly</span>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Property Taxes</span>
+                    <div style="display: flex; gap: 24px;">
+                      <span style="font-size: 13px; width: 70px; text-align: right;">$ 3,708.49</span>
+                      <span style="font-size: 13px; width: 70px; text-align: right;">$ 309.04</span>
+                    </div>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">Property Insurance</span>
+                    <div style="display: flex; gap: 24px;">
+                      <span style="font-size: 13px; width: 70px; text-align: right;">$ 991.00</span>
+                      <span style="font-size: 13px; width: 70px; text-align: right;">$ 82.58</span>
+                    </div>
+                  </div>
+                  <div class="demo-row">
+                    <span style="font-size: 13px; color: var(--text-secondary);">PMI</span>
+                    <div style="display: flex; gap: 24px;">
+                      <span style="font-size: 13px; width: 70px; text-align: right;">$ 429.00</span>
+                      <span style="font-size: 13px; width: 70px; text-align: right;">$ 35.75</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-width-note">
+          <h4 class="min-width-note__title">Minimum Button Width</h4>
+          <p class="min-width-note__text">Primary buttons should have a minimum width of <strong>140px</strong> for both small and large variants to ensure touch targets and visual consistency.</p>
+        </div>
+      </section>
+
+      <!-- 8. Token Reference Section -->
+      <section class="spacing-section">
+        <div class="section-header">
+          <h2 class="section-title">8. Token Reference</h2>
+          <p class="section-description">
+            Complete reference of all spacing tokens available in the design system.
+          </p>
+        </div>
+
+        <table class="usage-table">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Value (px)</th>
+              <th>Value (rem)</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="usage-table__token">--spacing-0-5</td>
+              <td class="usage-table__value">2px</td>
+              <td class="usage-table__value">0.125rem</td>
+              <td class="usage-table__value">Hairline, icon alignment</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-1</td>
+              <td class="usage-table__value">4px</td>
+              <td class="usage-table__value">0.25rem</td>
+              <td class="usage-table__value">Minor adjustments</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-2</td>
+              <td class="usage-table__value">8px</td>
+              <td class="usage-table__value">0.5rem</td>
+              <td class="usage-table__value">Icon–text, mobile gutter</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-3</td>
+              <td class="usage-table__value">12px</td>
+              <td class="usage-table__value">0.75rem</td>
+              <td class="usage-table__value">Small group separation</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-4</td>
+              <td class="usage-table__value">16px</td>
+              <td class="usage-table__value">1rem</td>
+              <td class="usage-table__value">Content blocks, tablet gutter</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-5</td>
+              <td class="usage-table__value">20px</td>
+              <td class="usage-table__value">1.25rem</td>
+              <td class="usage-table__value">Card/section padding</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-6</td>
+              <td class="usage-table__value">24px</td>
+              <td class="usage-table__value">1.5rem</td>
+              <td class="usage-table__value">Section spacing, desktop gutter</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-8</td>
+              <td class="usage-table__value">32px</td>
+              <td class="usage-table__value">2rem</td>
+              <td class="usage-table__value">Major content separation</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-10</td>
+              <td class="usage-table__value">40px</td>
+              <td class="usage-table__value">2.5rem</td>
+              <td class="usage-table__value">Page-level grouping</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-12</td>
+              <td class="usage-table__value">48px</td>
+              <td class="usage-table__value">3rem</td>
+              <td class="usage-table__value">Large vertical breaks</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-14</td>
+              <td class="usage-table__value">56px</td>
+              <td class="usage-table__value">3.5rem</td>
+              <td class="usage-table__value">Section dividers</td>
+            </tr>
+            <tr>
+              <td class="usage-table__token">--spacing-16</td>
+              <td class="usage-table__value">64px</td>
+              <td class="usage-table__value">4rem</td>
+              <td class="usage-table__value">Screen-level separation</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="section--sm">
+      <p><a href="../index.html" style="color: var(--link-default);">← Back to Design System</a></p>
+    </footer>
+  </div>
+</body>
+</html>

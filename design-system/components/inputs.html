@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inputs | Design System</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <style>
+    /* ===========================================
+       Site Header
+       =========================================== */
+    .site-header {
+      background-color: #00263A;
+      padding: 12px 24px;
+    }
+    .site-header__logo {
+      display: inline-block;
+    }
+    .site-header__logo img {
+      display: block;
+      height: 32px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    /* ===========================================
+       Input Component Styles
+       =========================================== */
+
+    /* -------------------------
+       Form Group
+       ------------------------- */
+    .form-group {
+      margin-bottom: var(--spacing-4);
+    }
+
+    /* -------------------------
+       Label
+       ------------------------- */
+    .label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-neutral-700);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .label--required::after {
+      content: " *";
+      color: var(--color-error-500);
+    }
+
+    /* -------------------------
+       Base Input
+       ------------------------- */
+    .input {
+      display: block;
+      width: 100%;
+      padding: var(--spacing-3) var(--spacing-4);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-neutral-900);
+      background-color: var(--color-neutral-0);
+      border: 1px solid var(--color-neutral-300);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-fast);
+    }
+
+    .input::placeholder {
+      color: var(--color-neutral-400);
+    }
+
+    .input:hover {
+      border-color: var(--color-neutral-400);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--color-primary-500);
+      box-shadow: 0 0 0 3px var(--color-primary-100);
+    }
+
+    /* -------------------------
+       Input Sizes
+       ------------------------- */
+    .input--sm {
+      padding: var(--spacing-2) var(--spacing-3);
+      font-size: var(--font-size-sm);
+    }
+
+    .input--lg {
+      padding: var(--spacing-4) var(--spacing-5);
+      font-size: var(--font-size-lg);
+    }
+
+    /* -------------------------
+       Input States
+       ------------------------- */
+    .input--error {
+      border-color: var(--color-error-500);
+    }
+
+    .input--error:focus {
+      border-color: var(--color-error-500);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    .input--success {
+      border-color: var(--color-success-500);
+    }
+
+    .input--success:focus {
+      border-color: var(--color-success-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    }
+
+    .input:disabled {
+      background-color: var(--color-neutral-100);
+      color: var(--color-neutral-400);
+      cursor: not-allowed;
+    }
+
+    /* -------------------------
+       Helper Text
+       ------------------------- */
+    .helper-text {
+      display: block;
+      font-size: var(--font-size-sm);
+      color: var(--color-neutral-500);
+      margin-top: var(--spacing-2);
+    }
+
+    .helper-text--error {
+      color: var(--color-error-500);
+    }
+
+    .helper-text--success {
+      color: var(--color-success-500);
+    }
+
+    /* -------------------------
+       Input with Icon
+       ------------------------- */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper .input {
+      padding-left: var(--spacing-10);
+    }
+
+    .input-wrapper--right .input {
+      padding-left: var(--spacing-4);
+      padding-right: var(--spacing-10);
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: var(--spacing-3);
+      transform: translateY(-50%);
+      color: var(--color-neutral-400);
+      pointer-events: none;
+    }
+
+    .input-wrapper--right .input-icon {
+      left: auto;
+      right: var(--spacing-3);
+    }
+
+    /* -------------------------
+       Textarea
+       ------------------------- */
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* -------------------------
+       Select
+       ------------------------- */
+    .select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right var(--spacing-3) center;
+      padding-right: var(--spacing-10);
+    }
+
+    /* -------------------------
+       Checkbox & Radio
+       ------------------------- */
+    .checkbox,
+    .radio {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      cursor: pointer;
+    }
+
+    .checkbox__input,
+    .radio__input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--color-primary-600);
+    }
+
+    .checkbox__label,
+    .radio__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-neutral-700);
+    }
+
+    /* -------------------------
+       Toggle Switch
+       ------------------------- */
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-3);
+      cursor: pointer;
+    }
+
+    .toggle__input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle__slider {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background-color: var(--color-neutral-300);
+      border-radius: var(--radius-full);
+      transition: background-color var(--transition-fast);
+    }
+
+    .toggle__slider::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--color-neutral-0);
+      border-radius: var(--radius-full);
+      transition: transform var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle__input:checked + .toggle__slider {
+      background-color: var(--color-primary-600);
+    }
+
+    .toggle__input:checked + .toggle__slider::before {
+      transform: translateX(20px);
+    }
+
+    .toggle__input:focus-visible + .toggle__slider {
+      outline: 2px solid var(--color-primary-500);
+      outline-offset: 2px;
+    }
+
+    .toggle__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-neutral-700);
+    }
+
+    /* -------------------------
+       Demo Styles
+       ------------------------- */
+    .component-section {
+      padding: var(--spacing-6);
+      border-bottom: 1px solid var(--color-neutral-200);
+    }
+
+    .component-section:last-child {
+      border-bottom: none;
+    }
+
+    .component-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-4);
+      color: var(--color-neutral-800);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-6);
+    }
+
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-6);
+    }
+  </style>
+</head>
+<body>
+  <!-- Site Header -->
+  <nav class="site-header">
+    <a href="../index.html" class="site-header__logo">
+      <img src="../img/logo.svg" alt="LoanCare Design System">
+    </a>
+  </nav>
+
+  <div class="container">
+    <header class="section--sm">
+      <h1>Inputs</h1>
+      <p>Form input components including text fields, selects, checkboxes, and more.</p>
+    </header>
+
+    <main>
+      <!-- Text Input -->
+      <section class="component-section">
+        <h2 class="component-title">Text Input</h2>
+        <div class="component-grid">
+          <div class="form-group">
+            <label class="label" for="input-default">Default Input</label>
+            <input type="text" id="input-default" class="input" placeholder="Enter text...">
+          </div>
+          <div class="form-group">
+            <label class="label label--required" for="input-required">Required Input</label>
+            <input type="text" id="input-required" class="input" placeholder="Required field" required>
+          </div>
+        </div>
+      </section>
+
+      <!-- Input Sizes -->
+      <section class="component-section">
+        <h2 class="component-title">Sizes</h2>
+        <div class="component-grid">
+          <div class="form-group">
+            <label class="label" for="input-sm">Small</label>
+            <input type="text" id="input-sm" class="input input--sm" placeholder="Small input">
+          </div>
+          <div class="form-group">
+            <label class="label" for="input-md">Default</label>
+            <input type="text" id="input-md" class="input" placeholder="Default input">
+          </div>
+          <div class="form-group">
+            <label class="label" for="input-lg">Large</label>
+            <input type="text" id="input-lg" class="input input--lg" placeholder="Large input">
+          </div>
+        </div>
+      </section>
+
+      <!-- Input States -->
+      <section class="component-section">
+        <h2 class="component-title">States</h2>
+        <div class="component-grid">
+          <div class="form-group">
+            <label class="label" for="input-error">Error State</label>
+            <input type="text" id="input-error" class="input input--error" value="Invalid input">
+            <span class="helper-text helper-text--error">This field has an error.</span>
+          </div>
+          <div class="form-group">
+            <label class="label" for="input-success">Success State</label>
+            <input type="text" id="input-success" class="input input--success" value="Valid input">
+            <span class="helper-text helper-text--success">Looking good!</span>
+          </div>
+          <div class="form-group">
+            <label class="label" for="input-disabled">Disabled</label>
+            <input type="text" id="input-disabled" class="input" value="Disabled input" disabled>
+          </div>
+        </div>
+      </section>
+
+      <!-- Input with Icon -->
+      <section class="component-section">
+        <h2 class="component-title">With Icon</h2>
+        <div class="component-grid">
+          <div class="form-group">
+            <label class="label" for="input-icon-left">Search</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input type="text" id="input-icon-left" class="input" placeholder="Search...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label" for="input-icon-right">Email</label>
+            <div class="input-wrapper input-wrapper--right">
+              <input type="email" id="input-icon-right" class="input" placeholder="you@example.com">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M22 6l-10 7L2 6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Textarea -->
+      <section class="component-section">
+        <h2 class="component-title">Textarea</h2>
+        <div class="form-group">
+          <label class="label" for="textarea">Description</label>
+          <textarea id="textarea" class="input textarea" placeholder="Enter a description..."></textarea>
+          <span class="helper-text">Write a brief description (max 500 characters).</span>
+        </div>
+      </section>
+
+      <!-- Select -->
+      <section class="component-section">
+        <h2 class="component-title">Select</h2>
+        <div class="component-grid">
+          <div class="form-group">
+            <label class="label" for="select-default">Choose an option</label>
+            <select id="select-default" class="input select">
+              <option value="">Select...</option>
+              <option value="1">Option One</option>
+              <option value="2">Option Two</option>
+              <option value="3">Option Three</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkbox & Radio -->
+      <section class="component-section">
+        <h2 class="component-title">Checkbox & Radio</h2>
+        <div class="component-row">
+          <label class="checkbox">
+            <input type="checkbox" class="checkbox__input">
+            <span class="checkbox__label">Checkbox option</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" class="checkbox__input" checked>
+            <span class="checkbox__label">Checked option</span>
+          </label>
+        </div>
+        <div class="component-row mt-4">
+          <label class="radio">
+            <input type="radio" name="radio-demo" class="radio__input" checked>
+            <span class="radio__label">Radio option 1</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="radio-demo" class="radio__input">
+            <span class="radio__label">Radio option 2</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Toggle -->
+      <section class="component-section">
+        <h2 class="component-title">Toggle Switch</h2>
+        <div class="component-row">
+          <label class="toggle">
+            <input type="checkbox" class="toggle__input">
+            <span class="toggle__slider"></span>
+            <span class="toggle__label">Enable notifications</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" class="toggle__input" checked>
+            <span class="toggle__slider"></span>
+            <span class="toggle__label">Dark mode</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section--sm">
+      <p><a href="../index.html">← Back to Design System</a></p>
+    </footer>
+  </div>
+</body>
+</html>
